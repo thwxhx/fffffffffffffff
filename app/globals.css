@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+/* `dark:` follows the app's theme setting, not only the OS */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * NotCooked design tokens.
+ * Components only ever use these names (bg-surface, text-muted, border-line…),
+ * so light/dark is switched entirely here.
+ */
+:root {
+  --bg: #ffffff;
+  --sidebar: #f6fff7;
+  --surface: #ffffff;
+  --surface-2: #f7faf8;
+  --input: #ffffff;
+  --fg: #191919;
+  --muted: #737373;
+  --faint: #a3a8a4;
+  --line: #e8ede9;
+  --line-strong: #d8dfda;
+
+  --accent: #009b72;
+  --accent-strong: #007f5e; /* green text on white, passes AA */
+  --accent-fg: #ffffff;
+  --accent-soft: #d9f9ce;
+  --accent-wash: #eefbf3;
+
+  --success: #299d68;
+  --warning: #c98a22;
+  --danger: #d95353;
+  --info: #4a78d0;
+
+  --tint-green: #effaf2;
+  --tint-blue: #eff4fc;
+  --tint-red: #fdf1f1;
+  --tint-sage: #f2f8f3;
+  --tint-amber: #fdf6ea;
+
+  --shadow-pop: 0 8px 28px -6px rgb(16 24 20 / 0.14), 0 2px 6px -2px rgb(16 24 20 / 0.08);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #151716;
+  --sidebar: #1c201e;
+  --surface: #191c1a;
+  --surface-2: #1e2220;
+  --input: #202522;
+  --fg: #f1f3f1;
+  --muted: #a0a7a2;
+  --faint: #6c736e;
+  --line: #2a302c;
+  --line-strong: #353d38;
+
+  --accent: #36b88b;
+  --accent-strong: #4cc99b;
+  --accent-fg: #0c1712;
+  --accent-soft: #263c32;
+  --accent-wash: #1b2a23;
+
+  --success: #43b581;
+  --warning: #e5ad52;
+  --danger: #e36b6b;
+  --info: #7ea4ea;
+
+  --tint-green: #1a2620;
+  --tint-blue: #1b212c;
+  --tint-red: #2a1d1e;
+  --tint-sage: #1d2420;
+  --tint-amber: #2a241a;
+
+  --shadow-pop: 0 12px 32px -8px rgb(0 0 0 / 0.6), 0 2px 8px -2px rgb(0 0 0 / 0.4);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-sidebar: var(--sidebar);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-input: var(--input);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-wash: var(--accent-wash);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --color-tint-green: var(--tint-green);
+  --color-tint-blue: var(--tint-blue);
+  --color-tint-red: var(--tint-red);
+  --color-tint-sage: var(--tint-sage);
+  --color-tint-amber: var(--tint-amber);
+  --shadow-pop: var(--shadow-pop);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --radius-ctl: 8px;
+  --radius-card: 12px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.45;
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  ::selection {
+    background: var(--accent-soft);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Tick animation for the completion checkbox */
+@keyframes nc-tick {
+  from { stroke-dashoffset: 14; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes nc-pop {
+  0% { transform: scale(0.85); }
+  60% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+@keyframes nc-reveal {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+/* CR avatar beside the bell: slow drift toward the bell and back */
+@keyframes nc-float {
+  0%, 100% { transform: translate(0, 0) rotate(-3deg); }
+  50% { transform: translate(3px, -4px) rotate(3deg); }
+}
+@keyframes nc-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes nc-dialog-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
