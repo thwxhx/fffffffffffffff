@@ -1,0 +1,7 @@
+<!-- Supabase → Authentication → Emails → Templates → "Confirm signup". Subject: Your NotCooked code: {{ .Token }} -->
+<div style="font-family:Inter,Arial,sans-serif;max-width:480px;margin:0 auto;padding:32px 24px;color:#191919">
+  <p style="font-size:20px;font-weight:600;margin:0 0 8px">Your NotCooked verification code</p>
+  <p style="font-size:15px;color:#555;margin:0 0 24px">Enter this code on the sign-up page to finish creating your account.</p>
+  <p style="font-size:34px;font-weight:700;letter-spacing:8px;margin:0 0 24px;color:#007f5e">{{ .Token }}</p>
+  <p style="font-size:13px;color:#777;margin:0">It expires in 10 minutes. If you didn't try to sign up, you can ignore this email.</p>
+</div>
